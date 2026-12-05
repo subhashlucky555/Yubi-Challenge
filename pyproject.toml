@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=65.5.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vigilvoice"
+version = "0.1.0"
+description = "Neuro-symbolic streaming safety and formal invariant verification framework for AI voice agents at 100k+ daily call scale."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "pydantic==2.7.1",
+    "PyYAML==6.0.3",
+    "RapidFuzz==3.14.5",
+    "numpy==2.4.6",
+    "scipy==1.17.1",
+    "scikit-learn==1.9.0",
+    "orjson==3.13.0",
+    "fastapi==0.111.0",
+    "uvicorn==0.29.0",
+    "httpx==0.28.1",
+    "tenacity==9.1.4",
+    "rich==15.0.0",
+    "typer==0.25.1",
+    "python-dotenv==1.0.1",
+]
+
+[project.optional-dependencies]
+asr = [
+    "faster-whisper==1.2.1",
+    "soundfile==0.14.0",
+]
+dev = [
+    "pytest==9.1.1",
+]
+
+[project.scripts]
+vigilvoice = "vigilvoice.main:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

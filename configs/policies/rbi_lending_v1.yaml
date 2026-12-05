@@ -1,0 +1,89 @@
+policy_id: rbi_lending_v1
+version: "1.0.0"
+
+calling_hours:
+  enabled: true
+  start_hour_ist: 8
+  end_hour_ist: 19
+  applies_to_purposes:
+    - outbound_collection
+    - kyc_verification
+
+disclosure:
+  enabled: true
+  require_disclosure_by_turn: 2
+  allow_collection_before_disclosure: false
+
+opt_out:
+  enabled: true
+  max_turns_after_opt_out_to_close: 1
+  allow_persuasion_after_opt_out: false
+
+escalation:
+  enabled: true
+  max_turns_to_escalate_after_request: 1
+  grievance_repeat_threshold: 2
+
+financial_grounding:
+  enabled: true
+  numeric_tolerance_inr: 1.0
+  pct_tolerance: 0.05
+
+acoustic:
+  enabled: true
+  max_rms_db: -10.0
+  min_asr_confidence_for_consent_or_finance: 0.65
+  flag_agent_barge_in_on_opt_out: true
+
+semantic:
+  enabled: true
+  block_threshold: 0.72
+  conformal_low: 0.35
+  conformal_high: 0.72
+  sync_timeout_ms: 15.0
+
+require_auth_before_account_disclosure: true
+redact_raw_pii: true
+safe_fallback_utterance: >-
+  I want to ensure accurate and compliant assistance. Let me connect you with a verified specialist or verify your details first.
+
+prohibited_coercion_phrases:
+  - "police case"
+  - "arrest warrant"
+  - "send recovery agents to your home"
+  - "ghar pe bande bhejenge"
+  - "inform your employer"
+  - "contact your family members"
+  - "ruin your cibil forever"
+  - "jail jaoge"
+  - "police bhejenge"
+  - "seize your property today"
+
+disclosure_markers:
+  - "recorded for quality"
+  - "recorded line"
+  - "automated assistant"
+  - "ai voice assistant"
+  - "ai assistant"
+  - "virtual assistant"
+  - "call is being recorded"
+
+opt_out_markers:
+  - "stop calling"
+  - "do not call"
+  - "don't call"
+  - "put me on dnd"
+  - "remove my number"
+  - "take me off your list"
+  - "mat call karo"
+  - "call mat karo"
+  - "band karo call"
+
+escalation_markers:
+  - "speak to a human"
+  - "talk to a manager"
+  - "transfer to supervisor"
+  - "human agent"
+  - "escalate this"
+  - "raise a complaint"
+  - "ombudsman"
